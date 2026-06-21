@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Grid & Dark Mode Sanctuary</title>
+  <style>
+    /* --- CSS Variables for Theme Switching --- */
+    :root {
+      --bg-color: #f8fafc;
+      --text-color: #0f172a;
+      --card-bg: #ffffff;
+      --topbar-bg: #0f172a;
+      --topbar-text: #ffffff;
+      --note-bg: #e0f2fe;
+      --note-border: #0284c7;
+      --label-bg: #334155;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    }
+
+    [data-theme="dark"] {
+      --bg-color: #0f172a;
+      --text-color: #f8fafc;
+      --card-bg: #1e293b;
+      --topbar-bg: #1e293b;
+      --topbar-text: #38bdf8;
+      --note-bg: #0c4a6e;
+      --note-border: #38bdf8;
+      --label-bg: #1e293b;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    }
+
+    /* --- Base Styles --- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      padding-top: 70px; 
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* --- Step 2: Fixed Position Top Bar --- */
+    .top-bar {
+      background-color: var(--topbar-bg);
+      color: var(--topbar-text);
+      padding: 15px 30px;
+      z-index: 1000;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .top-bar h1 {
+      font-size: 1.2rem;
+    }
+
+    /* --- Dark Mode Toggle Button --- */
+    .theme-toggle {
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      padding: 6px 14px;
+      font-weight: bold;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .theme-toggle:hover {
+      opacity: 0.9;
+    }
+
+    /* --- Step 3: Relative Position --- */
+    .special-note {
+      background-color: var(--note-bg);
+      border-left: 5px solid var(--note-border);
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 8px;
+      position: relative;
+      left: 30px;
+    }
+
+    /* --- CSS Grid Layout (Asymmetrical) --- */
+    .pet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin: 20px 0;
+    }
+
+    /* Make every 3rd card span full width for visual variety */
+    @media (min-width: 768px) {
+      .pet-card.feature-card {
+        grid-column: span 2;
+      }
+    }
+
+    /* --- Step 4: Relative Position (Anchor) --- */
+    .pet-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 24px;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .pet-card h2 {
+      margin-bottom: 8px;
+    }
+
+    /* --- Step 5: Absolute Position --- */
+    .badge {
+      background-color: #ef4444;
+      color: white;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: bold;
+      border-radius: 20px;
+      text-transform: uppercase;
+      position: absolute;
+      top: 16px;
+      right: 16px;
+    }
+    .badge.available {
+      background-color: #10b981;
+    }
+
+    /* --- Step 6: Sticky Position --- */
+    .section-label {
+      background-color: var(--label-bg);
+      color: #fff;
+      padding: 14px 20px;
+      margin: 40px 0 20px 0;
+      font-size: 18px;
+      border-radius: 8px;
+      z-index: 10;
+      position: sticky;
+      top: 65px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Scrolling Spacers */
+    .spacer {
+      height: 250px;
+      background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.03));
+      border: 2px dashed rgba(0,0,0,0.05);
+      margin: 20px 0;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fixed Top Bar with Theme Toggle Feature -->
+  <div class="top-bar">
+    <h1>🐾 Ecosystem Archive</h1>
+    <button class="theme-toggle" onclick="toggleTheme()">🌓 Toggle Mode</button>
+  </div>
+
+  <div class="container">
+    
+    <div class="special-note">
+      <h3>⭐ Notice ⭐</h3>
+      <p>This box preserves the original Step 3 instruction, shifted 30px via relative layout placement.</p>
+    </div>
+
+    <!-- Asymmetrical CSS Grid Section -->
+    <div class="pet-grid">
+      <div class="pet-card">
+        <span class="badge">Adopted</span>
+        <h2>Luna</h2>
+        <p><strong>Breed:</strong> Snow Leopard</p>
+        <p><strong>Fun Fact:</strong> They communicate using a gentle puffing breath called a 'chuff'. Their tails serve as warm winter face blankets.</p>
+      </div>
+
+      <div class="pet-card">
+        <span class="badge available">Available</span>
+        <h2>Oliver</h2>
+        <p><strong>Breed:</strong> Sea Otter</p>
+        <p><strong>Fun Fact:</strong> They sleep holding paws in the sea to prevent drifting apart. They hold tools inside skin flaps.</p>
+      </div>
+
+      <!-- Feature Card spanning 2 columns via CSS Grid -->
+      <div class="pet-card feature-card">
+        <span class="badge available">Available</span>
+        <h2>Milo (Featured)</h2>
+        <p><strong>Breed:</strong> Red Panda</p>
+        <p><strong>Fun Fact:</strong> Red pandas have specialized thumbs to clasp bamboo branches. This card takes up double the grid space on widescreen monitors!</p>
+      </div>
+    </div>
+
+    <div class="spacer">Scroll down to inspect sticky tracking layout boundaries...</div>
+
+    <div class="section-label">
+      📌 Secondary Biological Classifications
+    </div>
+
+    <div class="pet-grid">
+      <div class="pet-card">
+        <span class="badge">Adopted</span>
+        <h2>Cleo</h2>
+        <p><strong>Breed:</strong> Barn Owl</p>
+        <p><strong>Fun Fact:</strong> Features offset ear placements to target moving insects accurately in blind night environments.</p>
+      </div>
+    </div>
+
+    <div class="spacer">End of production dashboard view.</div>
+
+  </div>
+
+  <!-- Script handling dynamic light/dark swapping -->
+  <script>
+    function toggleTheme() {
+      const body = document.body;
+      const currentTheme = body.getAttribute('data-theme');
+      
+      if (currentTheme === 'dark') {
+        body.removeAttribute('data-theme');
+      } else {
+        body.setAttribute('data-theme', 'dark');
+      }
+    }
+  </script>
+
+</body>
+</html>
